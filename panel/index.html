@@ -111,7 +111,7 @@ function mk(b){
   const w=document.createElement('div');w.className='fr';
   w.innerHTML='<div class="ld"><div class="sp" style="border-top-color:'+b.c+'"></div></div><iframe title="'+b.name+'" loading="eager"></iframe>';
   const f=w.querySelector('iframe');
-  f.addEventListener('load',()=>{w.querySelector('.ld').classList.add('off');try{f.contentWindow.addEventListener('hashchange',()=>{if(cur===b)syncTab(f.contentWindow.location.hash.slice(1))})}catch(e){}});
+  f.addEventListener('load',()=>{try{const d=f.contentDocument;if(d&&!d.getElementById('hub-embed')){const st=d.createElement('style');st.id='hub-embed';st.textContent='nav{display:none!important}';d.head.appendChild(st)}}catch(e){}w.querySelector('.ld').classList.add('off');try{f.contentWindow.addEventListener('hashchange',()=>{if(cur===b)syncTab(f.contentWindow.location.hash.slice(1))})}catch(e){}});
   f.src=b.url+(frames[b.id+'_s']?'#'+frames[b.id+'_s']:'');
   $('#main').appendChild(w);frames[b.id]={w,f};return frames[b.id];
 }
