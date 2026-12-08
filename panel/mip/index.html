@@ -202,11 +202,12 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-cpy]'); if
 const bx=t=>`<div class="cpbox"><div class="pr">${esc(t)}</div><button class="cp" data-cpy>Copiar</button></div>`;
 const LINK_SZ={'LinkedIn':'Image size for the LinkedIn post that carries a link: 1.91:1 horizontal link-preview image, 1200 × 627 px (same scene recomposed horizontally; keep the text inside the central area).','Facebook':'Image size for the Facebook post that carries a link: 1.91:1 horizontal link-preview image, 1200 × 630 px (same scene recomposed horizontally; keep the text inside the central area).'};
 function isLink(c,net){ return c.k==='img'&&(net==='LinkedIn'||net==='Facebook')&&c.copy.includes('myinvestpro.com'); }
+const SZ_IMG={all:'Image size: 4:5 vertical, 1080 × 1350 px (the same image is used on Instagram, Facebook and LinkedIn).',ig:'Image size for Instagram: 4:5 vertical, 1080 × 1350 px.',link:'Image size for the LinkedIn and Facebook posts that carry a link: 1.91:1 horizontal link-preview image, 1200 × 627 px (same scene recomposed horizontally; keep the text inside the central area).',gb:'Image size for Google Business: 4:3 horizontal, 1200 × 900 px, a single photo (same scene recomposed; keep the text inside the central area).'};
 function compose(c,p,q,net){
   const img=c.k==='car'||c.k==='img'; let out='Scene: '+q[1]+'\n\n'+(img?'Text on screen: '+q[2]+'\n'+TXT_IMG:'No text, titles, captions, subtitles or logos anywhere in the frame: they are added later in editing.');
   if(img&&FOOT) out+=' Add a small footer line at the bottom of every image with this exact text: «'+FOOT[p.idioma]+'».';
   out+='\n\n'+BRAND+'\n\n';
-  if(img) out+=TECH_IMG+'\n\n'+(c.k==='car'?'Image size: 4:5 vertical, 1080 × 1350 px (the same image is used on LinkedIn, Facebook and Instagram).':(isLink(c,net)?LINK_SZ[net]:'Image size: '+net+' 4:5 vertical, 1080 × 1350 px.'))+' Keep every word and the logo area inside a safe margin of about 8% from each edge.';
+  if(img) out+=TECH_IMG+'\n\n'+SZ_IMG[net||'all']+' Keep every word and the logo area inside a safe margin of about 8% from each edge.';
   else out+=TECH_VID+'\n\n'+'Video size: 9:16 vertical, 1080 × 1920 px (the same video is used for Instagram Reels, Facebook Reels, TikTok and LinkedIn).';
   return out; }
 
@@ -239,7 +240,7 @@ function pieceDetail(p){
   } else {
     const t=c.k==='vid'?'Prompt del video en bruto (Seedance 2.5) · un prompt por clip':(c.k==='car'?'Prompts del carrusel, imagen por imagen':'Prompt de la imagen');
     h+=`<h4 class="sh">${t}</h4>`; if(c.k==='vid') h+=`<p class="nt">Un solo prompt por clip: el mismo video sirve para todas las redes (9:16, 1080 × 1920 px). El prompt no lleva texto en pantalla: los títulos y subtítulos se agregan en la edición.</p>`;
-    c.prompts.forEach(q=>{ if(c.k==='img'){ p.reds.forEach(r=>{ h+=`<div class="il">${esc(q[0])} · ${r}${isLink(c,r)?' · enlace 1.91:1':''}</div>`+bx(compose(c,p,q,r)); }); } else h+=`<div class="il">${esc(q[0])}${c.k==='car'?' · LinkedIn, Facebook e Instagram · 4:5 (mismo prompt)':''}</div>`+bx(compose(c,p,q,null)); });
+    pitems(p,c).forEach(x=>{ h+=`<div class="il">${esc(x.l)}</div>`+bx(x.t); });
   }
   if(c.k==='vid'||c.k==='scr') h+=`<h4 class="sh">Prompt de edición · para dárselo a Claude junto con ${c.k==='scr'?'la grabación de pantalla':'el video en bruto'}</h4>`+bx(editPrompt(c,p));
   if(c.note) h+=`<p class="nt">${esc(c.note)}</p>`;
@@ -252,9 +253,14 @@ const LABP={car:'Carrusel',img:'Imagen',vid:'Video',scr:'Grabación de pantalla'
 const PFL=[['all','Todo'],['img','Imágenes'],['car','Carruseles'],['vid','Videos'],['scr','Grabaciones']];
 let pfl='all'; const ptl=document.getElementById('ptools');
 function ptools(){ ptl.innerHTML=PFL.filter(f=>f[0]==='all'||POSTS.some(p=>CT[p.fecha]&&CT[p.fecha].k===f[0])).map(f=>`<button data-pf="${f[0]}" class="${pfl===f[0]?'on':''}">${f[1]}</button>`).join(''); }
-function pitems(p,c){ const o=[]; if(c.k==='scr') return o;
-  c.prompts.forEach((q,i)=>{ if(c.k==='img') p.reds.forEach(r=>o.push({k:p.id+'_'+i+'_'+r,l:q[0]+' · '+r+(isLink(c,r)?' · enlace 1.91:1':''),t:compose(c,p,q,r)}));
-    else o.push({k:p.id+'_'+i,l:q[0]+(c.k==='car'?' · LinkedIn, Facebook e Instagram · 4:5 (mismo prompt)':''),t:compose(c,p,q,null)}); }); return o; }
+function pitems(p,c){ const o=[]; if(c.k==='scr') return o; const GBX=p.reds.includes('Google Business');
+  c.prompts.forEach((q,i)=>{ const b=p.id+'_'+i;
+    if(c.k==='img'){ const lk=isLink(c,'LinkedIn'); o.push({k:b+'_a',l:q[0]+' · '+(lk?'Instagram':'Instagram, Facebook y LinkedIn')+' · 4:5'+(lk?'':' (mismo prompt)'),t:compose(c,p,q,lk?'ig':'all')});
+      if(lk) o.push({k:b+'_l',l:q[0]+' · LinkedIn y Facebook · enlace 1.91:1',t:compose(c,p,q,'link')});
+      if(GBX) o.push({k:b+'_g',l:q[0]+' · Google Business · 1 foto 4:3',t:compose(c,p,q,'gb')}); }
+    else if(c.k==='car'){ o.push({k:b+'_a',l:q[0]+' · LinkedIn, Facebook e Instagram · 4:5 (mismo prompt)',t:compose(c,p,q,'all')});
+      if(i===0&&GBX) o.push({k:b+'_g',l:q[0]+(/portada/i.test(q[0])?'':' (portada)')+' · Google Business · 1 foto 4:3',t:compose(c,p,q,'gb')}); }
+    else o.push({k:b,l:q[0]+' · Instagram, Facebook, LinkedIn y TikTok · 9:16 (mismo prompt)',t:compose(c,p,q,null)}); }); return o; }
 function renderPrompts(){ const L=document.getElementById('plist'); L.innerHTML='';
   POSTS.forEach(p=>{ const c=CT[p.fecha]; if(!c||(pfl!=='all'&&c.k!==pfl)) return;
     let h=`<div class="hd"><span class="dt">${esc(p.fecha)}</span><h3>${esc(p.tema)}</h3></div><div style="margin:6px 0"><span class="ptag ${c.k==='vid'?'vid':''}">${LABP[c.k]}</span><span class="ptag">${esc(DIA[p.dia])}</span><span class="ptag">${esc(p.pilar)}</span><span class="ptag">${esc(LANG[p.idioma])}</span></div>`;
