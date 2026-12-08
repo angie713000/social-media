@@ -69,8 +69,20 @@ footer{padding:30px 0;color:var(--mute);font-size:13px}
 
 .lev.paid .n{color:var(--navy)}.goal b{font-family:var(--hf)}.cpbox{margin-bottom:8px}.cpbox .pr{white-space:pre-wrap;word-break:break-word;font:400 12.5px/1.55 var(--bf);background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:0}.cpbox .cp{margin-top:6px;font:inherit;font-size:12px;font-weight:700;border:1px solid var(--navy);background:#fff;color:var(--navy);border-radius:99px;padding:4px 12px;cursor:pointer}.il{font-size:12px;font-weight:700;color:var(--mute);margin:14px 0 4px}.sh{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--navy);margin:20px 0 8px;border-bottom:1px solid var(--line);padding-bottom:4px}.nt{font-size:12.5px;color:var(--mute);margin:0 0 6px}.fi{margin:0;padding-left:18px;font-size:13px}.fi li{margin:4px 0}
 .post .top.Multi small{color:var(--gold2);opacity:1}.post .top.Multi,dialog .top.Multi{background:linear-gradient(135deg,var(--navy),var(--navy2))}.mini{display:inline-block;font-size:9.5px;font-weight:700;color:#fff;border-radius:99px;padding:2px 7px;margin:3px 3px 0 0}.mini.IG{background:var(--ig)}.mini.FB{background:var(--fb)}.mini.LI{background:var(--li)}.mini.TT{background:var(--tt)}
+.sw{display:flex;gap:10px;margin-top:10px}.sw i{width:64px;height:36px;border-radius:7px;border:1px solid var(--gold);display:block}
+.prog{display:flex;align-items:center;gap:12px;margin:8px 0 14px}.prog .bar{flex:1;margin:0}.prog .bar i{background:var(--gold);transition:width .3s}.prog b{font-family:var(--hf);font-size:20px;min-width:56px;text-align:right}
+.brandg{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0 14px}
+.ptag{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:99px;background:var(--gold2);color:var(--navy);margin:0 6px 6px 0}
+.ptag.vid{background:#DCEBFF;color:#0b4a94}.ptag.reel{background:#F6E3F0;color:#7c2a5f}.ptag.real{background:#FFF3D6;color:#7a5a00}.ptag.done{background:var(--navy);color:#fff}.ptag.rev{background:#DCEBD5;color:#173F24}
+.pcard{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:14px}
+.pcard .hd{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}.pcard .hd .dt{font-family:var(--hf);font-size:26px;font-weight:700;color:var(--navy);min-width:86px}.pcard .hd h3{font-size:20px;margin:0}
+.pp{margin:12px 0}.pp .pt{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:5px}.pp .pl{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.pp .bt{display:flex;gap:10px;align-items:center}.pp .cb{padding:6px 14px;border-radius:99px;border:1px solid var(--navy2);background:#fff;color:var(--navy2);font:inherit;font-size:13px;font-weight:600;cursor:pointer}.pp .cb:hover{background:var(--gold2)}
+.pp label{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--mute);cursor:pointer}
+.pp pre{margin:0;white-space:pre-wrap;word-wrap:break-word;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:11px 13px;font-family:var(--bf);font-size:13.5px;line-height:1.5;user-select:text}
+.pnote{background:#FFF3D6;color:#7a5a00;border-radius:9px;padding:8px 12px;font-size:13.5px;margin-top:10px}
 </style></head><body>
-<nav><div class="wrap"><b id="brand"></b><a href="#resumen">Resumen</a><a href="#brief">Brief</a><a href="#publico">Público</a><a href="#redes">Redes</a><a href="#estrategia">Estrategia</a><a href="#plan">Plan 90 días</a><a href="#calendario">Calendario</a><a href="#pendientes">Pendientes</a><span id="sync">Guardado en este navegador</span></div></nav>
+<nav><div class="wrap"><b id="brand"></b><a href="#resumen">Resumen</a><a href="#brief">Brief</a><a href="#publico">Público</a><a href="#redes">Redes</a><a href="#estrategia">Estrategia</a><a href="#plan">Plan 90 días</a><a href="#calendario">Calendario</a><a href="#prompts">Prompts</a><a href="#pendientes">Pendientes</a><span id="sync">Guardado en este navegador</span></div></nav>
 <header><div class="wrap"><div class="kick">Estrategia de redes sociales</div><h1 id="h1"></h1><p class="sub">Estrategia de marketing y parrilla de contenido</p><div class="chips" id="chips"></div>
 <div class="period"><small>PERIODO DE PUBLICACIÓN</small><b>7 de diciembre de 2026 – 31 de enero de 2027</b><small>5 publicaciones por semana · 8 semanas</small></div></div></header>
 <section id="resumen"><div class="wrap"><div class="kick">Resumen ejecutivo</div><h2>Las cuatro decisiones clave</h2><p class="lead" id="sumlead"></p><div class="grid g4" id="cards"></div>
@@ -89,6 +101,17 @@ footer{padding:30px 0;color:var(--mute);font-size:13px}
 <div class="grid g2" style="margin-top:14px"><div class="card dark"><div class="lab">Metas de partida a 90 días</div><p style="margin:0;color:var(--gold2);font-size:13px" id="goalsnote"></p><div class="goal" id="goals"></div></div><div class="card soft"><h3>Rutina semanal</h3><ul class="dots" id="routine"></ul></div></div></div></section>
 <section id="calendario"><div class="wrap"><div class="kick">Parrilla de contenido</div><h2>Calendario interactivo</h2><p class="lead">Filtre por red o formato. Toque una publicación para ver el detalle y dejar notas; el botón inferior cambia su estado.</p>
 <div class="prog"><span style="font-size:13px;color:var(--mute)">Publicadas</span><div class="bar"><i id="pubbar" style="width:0"></i></div><b id="pubtxt">0/21</b></div><div class="tools" id="tools"></div><div id="weeks"></div></div></section>
+<section id="prompts"><div class="wrap"><div class="kick">Producción</div><h2>Prompts de imágenes y videos</h2>
+<p class="lead">Un prompt por cada imagen y video de la parrilla (7 dic – 31 ene). Cada prompt ya trae la escena, el texto exacto en pantalla, la tipografía, los colores y el estilo de la marca. Se copia y se pega tal cual. Usted genera las piezas, yo las edito: recorte vertical, ajustes, subtítulos y la pantalla final.</p>
+<div class="card" style="border-color:var(--gold)"><div class="lab">Línea gráfica de K&G Market</div>
+<div class="brandg" id="bsw"></div>
+<div class="grid g3">
+<div><b>Tipografías</b><p id="pf1" style="margin:4px 0 0;font-size:22px;font-family:var(--hf);font-weight:700;color:var(--navy)"></p><p style="margin:0;font-size:12.5px;color:var(--mute)">Titulares</p><p id="pf2" style="margin:8px 0 0;font-size:16px;font-weight:500"></p><p style="margin:0;font-size:12.5px;color:var(--mute)">Líneas secundarias y botones</p></div>
+<div><b>Estilo</b><ul class="dots"><li>Sigue la paleta y las fuentes reales de la web de la marca.</li><li>Sin logotipos ni marcas de agua generados por la IA.</li></ul></div>
+<div><b>Texto y edición</b><ul class="dots"><li>Imágenes: el texto va dentro del prompt.</li><li>Videos: el prompt sale sin texto; títulos y subtítulos los pongo yo al editar.</li></ul></div>
+</div></div>
+<div class="tools" id="ptools" style="margin-top:18px"></div><div class="prog"><span style="font-size:13px;color:var(--mute)">Generados</span><div class="bar"><i id="pbar" style="width:0"></i></div><b id="ptxt">0/0</b></div>
+<div id="plist"></div></div></section>
 <section id="pendientes"><div class="wrap"><div class="kick">Puesta en marcha</div><h2 id="chkt"></h2><p class="lead" id="chklead"></p>
 <div class="prog"><div class="bar"><i id="chkbar" style="width:0"></i></div><b id="chktxt">0 %</b></div>
 <div class="grid g2"><div class="card" id="chkredes"></div><div><div class="card soft"><div class="lab">Descripción sugerida para los perfiles</div><p style="font-family:var(--hf);font-style:italic;font-size:19px;color:var(--navy)" id="bio"></p></div><div class="card" style="margin-top:14px"><h3>Cómo se mide</h3><ul class="dots" id="measure"></ul></div></div></div></div></section>
@@ -219,5 +242,33 @@ function pieceDetail(p){
   return h;
 }
 
+
+/* ---- Prompts (mismo formato que Klean NYC) ---- */
+const LABP={car:'Carrusel',img:'Imagen',vid:'Video',scr:'Grabación de pantalla'};
+const PFL=[['all','Todo'],['img','Imágenes'],['car','Carruseles'],['vid','Videos'],['scr','Grabaciones']];
+let pfl='all'; const ptl=document.getElementById('ptools');
+function ptools(){ ptl.innerHTML=PFL.filter(f=>f[0]==='all'||POSTS.some(p=>CT[p.fecha]&&CT[p.fecha].k===f[0])).map(f=>`<button data-pf="${f[0]}" class="${pfl===f[0]?'on':''}">${f[1]}</button>`).join(''); }
+function pitems(p,c){ const o=[]; if(c.k==='scr') return o;
+  c.prompts.forEach((q,i)=>{ if(c.k==='img') p.reds.forEach(r=>o.push({k:p.id+'_'+i+'_'+r,l:q[0]+' · '+r+(isLink(c,r)?' · enlace 1.91:1':''),t:compose(c,p,q,r)}));
+    else o.push({k:p.id+'_'+i,l:q[0]+(c.k==='car'?' · LinkedIn, Facebook e Instagram · 4:5 (mismo prompt)':''),t:compose(c,p,q,null)}); }); return o; }
+function renderPrompts(){ const L=document.getElementById('plist'); L.innerHTML='';
+  POSTS.forEach(p=>{ const c=CT[p.fecha]; if(!c||(pfl!=='all'&&c.k!==pfl)) return;
+    let h=`<div class="hd"><span class="dt">${esc(p.fecha)}</span><h3>${esc(p.tema)}</h3></div><div style="margin:6px 0"><span class="ptag ${c.k==='vid'?'vid':''}">${LABP[c.k]}</span><span class="ptag">${esc(DIA[p.dia])}</span><span class="ptag">${esc(p.pilar)}</span><span class="ptag">${esc(LANG[p.idioma])}</span></div>`;
+    pitems(p,c).forEach(x=>{ const on=!!state['gen-'+x.k]; h+=`<div class="pp"><div class="pt"><span class="pl">${esc(x.l)}</span><div class="bt"><label><input type="checkbox" data-k="gen-${x.k}" ${on?'checked':''}> Generado</label><button type="button" class="cb" data-cp="${x.k}">Copiar prompt</button></div></div><pre id="pp_${x.k}">${esc(x.t)}</pre></div>`; });
+    if(c.k==='scr') h+=`<ul class="dots">${c.pasos.map(s=>`<li>${esc(s)}</li>`).join('')}</ul><p style="font-size:13px;margin:8px 0 0;color:var(--mute)">Esta pieza se graba de la web real; no lleva prompt de IA.</p>`;
+    if(c.k==='vid'||c.k==='scr'){ const ek='ed_'+p.id; h+=`<div class="pp"><div class="pt"><span class="pl">Prompt de edición · para dárselo a Claude junto con ${c.k==='scr'?'la grabación de pantalla':'el video en bruto'}</span><div class="bt"><button type="button" class="cb" data-cp="${ek}">Copiar prompt</button></div></div><pre id="pp_${ek}">${esc(editPrompt(c,p))}</pre></div>`; }
+    if(c.k==='vid') h+=`<p style="font-size:13px;margin:8px 0 0;color:var(--mute)"><b>Tamaño:</b> ${esc(SIZE_VID_NOTE.replace('Tamaño: ',''))}</p>`;
+    if(c.note) h+=`<div class="pnote">${esc(c.note)}</div>`;
+    const a=document.createElement('article'); a.className='pcard'; a.innerHTML=h; L.appendChild(a); });
+  countPrompts(); }
+function countPrompts(){ let t=0,d=0; POSTS.forEach(p=>{ const c=CT[p.fecha]; if(!c) return; pitems(p,c).forEach(x=>{t++; if(state['gen-'+x.k])d++;}); });
+  document.getElementById('ptxt').textContent=d+'/'+t; document.getElementById('pbar').style.width=(t?d/t*100:0)+'%'; }
+ptl.addEventListener('click',e=>{const b=e.target.closest('button'); if(!b)return; pfl=b.dataset.pf; ptools(); renderPrompts();});
+document.getElementById('plist').addEventListener('click',e=>{const b=e.target.closest('[data-cp]'); if(!b)return; const t=document.getElementById('pp_'+b.dataset.cp).textContent;
+  const ok=()=>{b.textContent='Copiado'; setTimeout(()=>b.textContent='Copiar prompt',1600)};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,()=>{})}else{const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();try{document.execCommand('copy');ok()}catch(_){}a.remove()}});
+document.getElementById('plist').addEventListener('change',e=>{const i=e.target.closest('input[data-k]'); if(i){ save(i.dataset.k,i.checked); countPrompts(); }});
+ptools(); renderPrompts();
+document.getElementById('pf1').textContent=ED.head.split(' sobre')[0].split(',')[0]; document.getElementById('pf2').textContent=ED.sec; document.getElementById('bsw').innerHTML=ED.pal.split(', ').map(c=>`<div style="border:1px solid var(--line);border-radius:10px;overflow:hidden"><i style="display:block;height:34px;background:${c}"></i><small style="display:block;padding:5px 8px;font-size:11.5px">${c}</small></div>`).join('');
 paint(); initFirebase();
 </script></body></html>
